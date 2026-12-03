@@ -1,0 +1,366 @@
+{
+  "name": "温纹读片台",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "domain/artifacts",
+      "file": "domain/artifacts.js"
+    },
+    {
+      "id": "domain/bitmap",
+      "file": "domain/bitmap.js"
+    },
+    {
+      "id": "domain/checksum",
+      "file": "domain/checksum.js"
+    },
+    {
+      "id": "domain/components",
+      "file": "domain/components.js"
+    },
+    {
+      "id": "domain/contours",
+      "file": "domain/contours.js"
+    },
+    {
+      "id": "domain/controls",
+      "file": "domain/controls.js"
+    },
+    {
+      "id": "domain/conversion",
+      "file": "domain/conversion.js"
+    },
+    {
+      "id": "domain/format",
+      "file": "domain/format.js"
+    },
+    {
+      "id": "domain/guard",
+      "file": "domain/guard.js"
+    },
+    {
+      "id": "domain/hot-mask",
+      "file": "domain/hot-mask.js"
+    },
+    {
+      "id": "domain/input",
+      "file": "domain/input.js"
+    },
+    {
+      "id": "domain/overlay",
+      "file": "domain/overlay.js"
+    },
+    {
+      "id": "domain/palette",
+      "file": "domain/palette.js"
+    },
+    {
+      "id": "domain/pipeline",
+      "file": "domain/pipeline.js"
+    },
+    {
+      "id": "domain/png",
+      "file": "domain/png.js"
+    },
+    {
+      "id": "domain/product",
+      "file": "domain/product.js"
+    },
+    {
+      "id": "domain/raster",
+      "file": "domain/raster.js"
+    },
+    {
+      "id": "domain/region",
+      "file": "domain/region.js"
+    },
+    {
+      "id": "domain/sample",
+      "file": "domain/sample.js"
+    },
+    {
+      "id": "domain/svg",
+      "file": "domain/svg.js"
+    },
+    {
+      "id": "domain/validity",
+      "file": "domain/validity.js"
+    },
+    {
+      "id": "domain/views",
+      "file": "domain/views.js"
+    },
+    {
+      "id": "tools/assets",
+      "file": "tools/assets.js"
+    },
+    {
+      "id": "tools/build",
+      "file": "tools/build.js"
+    },
+    {
+      "id": "tools/check",
+      "file": "tools/check.js"
+    },
+    {
+      "id": "tools/modules",
+      "file": "tools/modules.js"
+    },
+    {
+      "id": "tools/serve",
+      "file": "tools/serve.js"
+    },
+    {
+      "id": "tools/usage-check",
+      "file": "tools/usage-check.js"
+    },
+    {
+      "id": "ui/app",
+      "file": "ui/app.js"
+    },
+    {
+      "id": "ui/commands",
+      "file": "ui/commands.js"
+    },
+    {
+      "id": "ui/dom",
+      "file": "ui/dom.js"
+    },
+    {
+      "id": "ui/download",
+      "file": "ui/download.js"
+    },
+    {
+      "id": "ui/exports",
+      "file": "ui/exports.js"
+    },
+    {
+      "id": "ui/inputs",
+      "file": "ui/inputs.js"
+    },
+    {
+      "id": "ui/metrics",
+      "file": "ui/metrics.js"
+    },
+    {
+      "id": "ui/navigation",
+      "file": "ui/navigation.js"
+    },
+    {
+      "id": "ui/proof",
+      "file": "ui/proof.js"
+    },
+    {
+      "id": "ui/read-source",
+      "file": "ui/read-source.js"
+    },
+    {
+      "id": "ui/records",
+      "file": "ui/records.js"
+    },
+    {
+      "id": "ui/screen",
+      "file": "ui/screen.js"
+    },
+    {
+      "id": "ui/session",
+      "file": "ui/session.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "frame",
+      "name": "采样图幅",
+      "entry": "浏览器工作流“采样图幅”",
+      "steps": [
+        "载入采样矩阵",
+        "查看尺寸与热图"
+      ],
+      "success": "按原始行列展示换算后像素",
+      "failure": "尺寸与样本个数不符时拒绝素材",
+      "verification": "node tools/check.js frame",
+      "module_ids": [
+        "domain/input",
+        "domain/raster",
+        "domain/pipeline",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "conversion",
+      "name": "标定换算",
+      "entry": "浏览器工作流“标定换算”",
+      "steps": [
+        "应用增益和截距",
+        "复查温度"
+      ],
+      "success": "有效原码换算为摄氏度",
+      "failure": "量程端点、坏点和缺测不生成有效温度",
+      "verification": "node tools/check.js conversion",
+      "module_ids": [
+        "domain/conversion",
+        "domain/validity",
+        "domain/pipeline",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "validity",
+      "name": "有效性遮罩",
+      "entry": "浏览器工作流“有效性遮罩”",
+      "steps": [
+        "识别测量状态",
+        "查看分类遮罩"
+      ],
+      "success": "缺测、量程外、遮罩和有效像素分类展示",
+      "failure": "遮罩像素不进入温域统计",
+      "verification": "node tools/check.js validity",
+      "module_ids": [
+        "domain/validity",
+        "domain/bitmap",
+        "domain/conversion",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "palette",
+      "name": "温度色板",
+      "entry": "浏览器工作流“温度色板”",
+      "steps": [
+        "用显示色板观察温区",
+        "检查区域统计"
+      ],
+      "success": "颜色按显示量程变化，温度保持原值",
+      "failure": "超出显示色标的值被着色截断但仍按有效性判读",
+      "verification": "node tools/check.js palette",
+      "module_ids": [
+        "domain/palette",
+        "domain/bitmap",
+        "domain/conversion",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "regions",
+      "name": "区域积分",
+      "entry": "浏览器工作流“区域积分”",
+      "steps": [
+        "选择测区",
+        "按有效覆盖计算值"
+      ],
+      "success": "报告峰温、均温与有效区热占比",
+      "failure": "低覆盖测区保留覆盖率并标明不发布",
+      "verification": "node tools/check.js regions",
+      "module_ids": [
+        "domain/region",
+        "domain/validity",
+        "domain/overlay",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "clusters",
+      "name": "连通热域",
+      "entry": "浏览器工作流“连通热域”",
+      "steps": [
+        "提取过阈像素",
+        "识别四邻连通热域"
+      ],
+      "success": "查看簇面积、峰值和坐标",
+      "failure": "无效像素不会把热域黏在一起",
+      "verification": "node tools/check.js clusters",
+      "module_ids": [
+        "domain/components",
+        "domain/hot-mask",
+        "domain/raster",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "pixel",
+      "name": "像素溯源",
+      "entry": "浏览器工作流“像素溯源”",
+      "steps": [
+        "选择源坐标",
+        "检查温度及有效性"
+      ],
+      "success": "高亮采样位置并展示原始码",
+      "failure": "无效像素温度显示为空缺",
+      "verification": "node tools/check.js pixel",
+      "module_ids": [
+        "domain/raster",
+        "domain/controls",
+        "domain/overlay",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "contour",
+      "name": "等温边界",
+      "entry": "浏览器工作流“等温边界”",
+      "steps": [
+        "对阈值生成像素边界",
+        "叠回画布"
+      ],
+      "success": "仅描绘过阈邻接边界",
+      "failure": "无热区时无边界图元",
+      "verification": "node tools/check.js contour",
+      "module_ids": [
+        "domain/contours",
+        "domain/hot-mask",
+        "domain/overlay",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "阈值差分",
+      "entry": "浏览器工作流“阈值差分”",
+      "steps": [
+        "以两个阈值比较同图",
+        "查看差分色带"
+      ],
+      "success": "同时命中、仅命中一个阈值与均未命中可区分",
+      "failure": "无效像素不归入低温类",
+      "verification": "node tools/check.js compare",
+      "module_ids": [
+        "domain/hot-mask",
+        "domain/bitmap",
+        "domain/validity",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "温图交付",
+      "entry": "浏览器工作流“温图交付”",
+      "steps": [
+        "核对可发布统计",
+        "下载 PNG 和测量表"
+      ],
+      "success": "像素尺寸、阈值和测区读数可复查",
+      "failure": "低覆盖测区不带已发布温度统计",
+      "verification": "node tools/check.js export",
+      "module_ids": [
+        "domain/artifacts",
+        "domain/png",
+        "domain/region",
+        "domain/views"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "采样图幅",
+      "标定换算",
+      "有效性遮罩",
+      "温度色板",
+      "区域积分",
+      "连通热域",
+      "像素溯源",
+      "等温边界",
+      "阈值差分",
+      "温图交付"
+    ]
+  }
+}
