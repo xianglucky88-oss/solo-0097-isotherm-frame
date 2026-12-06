@@ -8,6 +8,13 @@ export function finite(value, min, max, label) {
     requireThat(Number.isFinite(value) && value >= min && value <= max, `${label}须在 ${min}–${max} 范围内。`);
     return value;
 }
+export function positive(value, max, label) {
+    return finite(value, 1e-9, max, label);
+}
+export function text(value, max, label) {
+    requireThat(typeof value === 'string' && value.trim() && value.length <= max, `${label}须为 1–${max} 字的字符串。`);
+    return value;
+}
 export function sequence(value, min, max, label) {
     requireThat(Array.isArray(value) && value.length >= min && value.length <= max, `${label}须有 ${min}–${max} 项。`);
     return value;

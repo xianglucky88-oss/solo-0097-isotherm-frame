@@ -47,6 +47,26 @@
       "file": "domain/input.js"
     },
     {
+      "id": "domain/materials",
+      "file": "domain/materials.js"
+    },
+    {
+      "id": "domain/signing",
+      "file": "domain/signing.js"
+    },
+    {
+      "id": "domain/signing-overlay",
+      "file": "domain/signing-overlay.js"
+    },
+    {
+      "id": "domain/signing-views",
+      "file": "domain/signing-views.js"
+    },
+    {
+      "id": "domain/trace",
+      "file": "domain/trace.js"
+    },
+    {
       "id": "domain/overlay",
       "file": "domain/overlay.js"
     },
@@ -347,6 +367,44 @@
         "domain/region",
         "domain/views"
       ]
+    },
+    {
+      "id": "signing",
+      "name": "多材质签样",
+      "entry": "浏览器工作流“多材质签样”",
+      "steps": [
+        "枚举各材质正倍率线性档的全档组",
+        "按接触测温参考区均温范围筛相容档组",
+        "计算甲减乙均温可达上下界与三级过热"
+      ],
+      "success": "成对匹配档组同时满足所有参考区，下界达门槛才签",
+      "failure": "任一参考区覆盖不足即扣样；全片无解保留原片并报参考冲突",
+      "verification": "node tools/check.js signing",
+      "module_ids": [
+        "domain/materials",
+        "domain/signing",
+        "domain/signing-overlay",
+        "domain/signing-views",
+        "domain/trace"
+      ]
+    },
+    {
+      "id": "trace",
+      "name": "档组点查",
+      "entry": "浏览器工作流“档组点查”",
+      "steps": [
+        "选择像素坐标",
+        "回溯每个相容档组的档位、工作区间与温度"
+      ],
+      "success": "逐档列出像素温度、热阈命中与各区均温，可切换档组叠图",
+      "failure": "全片无解时无档组可回溯，仅保留原片",
+      "verification": "node tools/check.js trace",
+      "module_ids": [
+        "domain/signing",
+        "domain/signing-overlay",
+        "domain/trace",
+        "domain/controls"
+      ]
     }
   ],
   "complexity": {
@@ -360,7 +418,9 @@
       "像素溯源",
       "等温边界",
       "阈值差分",
-      "温图交付"
+      "温图交付",
+      "多材质签样",
+      "档组点查"
     ]
   }
 }

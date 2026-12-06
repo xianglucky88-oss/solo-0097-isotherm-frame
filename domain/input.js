@@ -1,5 +1,7 @@
 import { finite, integer, revision, sequence, requireThat } from './guard.js';
 import { offset } from './raster.js';
+import { parseMaterials, parseSigning } from './materials.js';
+
 export function input(raw) {
     revision(raw);
     const width = integer(raw.width, 1, 256, '宽度'), height = integer(raw.height, 1, 256, '高度'), size = width * height;
@@ -19,5 +21,13 @@ export function input(raw) {
         const x = integer(r.x, 0, width - 1, '区域 x'), y = integer(r.y, 0, height - 1, '区域 y');
         return { id: r.id, x, y, width: integer(r.width, 1, width - x, '区域宽'), height: integer(r.height, 1, height - y, '区域高') };
     });
-    return { width, height, values, invalid, low, high, palette, regions, gain: finite(raw.gain, .00001, 10, '标定增益'), bias: finite(raw.bias, -2000, 2000, '标定截距'), threshold: finite(raw.threshold, -500, 2500, '热阈'), comparison: finite(raw.comparison, -500, 2500, '对照阈'), minCoverage: finite(raw.minCoverage, 0, 1, '最小覆盖率') };
+    const spec = { width, height, values, invalid, low, high, palette, regions, gain: finite(raw.gain, .00001, 10, '标定增益'), bias: finite(raw.bias, -2000, 2000, '标定截距'), threshold: finite(raw.threshold, -500, 2500, '热阈'), comparison: finite(raw.comparison, -500, 2500, '对照阈'), minCoverage: finite(raw.minCoverage, 0, 1, '最小覆盖率') };
+    // 材质档位与签样配置是可选扩展：缺失时沿用原单标定读片流程。
+    if (raw.materials || raw.materialGrid) {
+        const materialPack = parseMaterials(raw, width, height, low, high);
+        Object.assign(spec, materialPack);
+        if (raw.signing)
+            spec.signing = parseSigning(raw.signing, regions);
+    }
+    return spec;
 }

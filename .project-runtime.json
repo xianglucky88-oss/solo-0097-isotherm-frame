@@ -46,6 +46,14 @@
     {
       "workflow_id": "export",
       "command": "node tools/check.js export"
+    },
+    {
+      "workflow_id": "signing",
+      "command": "node tools/check.js signing"
+    },
+    {
+      "workflow_id": "trace",
+      "command": "node tools/check.js trace"
     }
   ]
 }
