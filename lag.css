@@ -1,0 +1,14 @@
+.lag-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 32%); gap: 18px; margin-top: 14px; }
+.lag-canvas-wrap, aside, .panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; padding: 16px; min-width: 0; }
+.lag-canvas-wrap { overflow: auto; background: var(--chart); }
+#lag-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; cursor: pointer; }
+.lag-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.panel h3 { margin: 12px 0 8px; font-size: 1.02rem; }
+.panel h3:first-child { margin-top: 0; }
+.ok { color: #7fd8a6; }
+.bad { color: #ff8a8a; }
+#lag-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#lag-regions table, .panel table { font-size: .86rem; }
+ul { padding-left: 18px; margin: 6px 0; }
+nav a { color: var(--accent); }
+@media (max-width: 900px) { .lag-board, .lag-panels { grid-template-columns: 1fr; } }
