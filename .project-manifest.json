@@ -165,6 +165,38 @@
     {
       "id": "ui/session",
       "file": "ui/session.js"
+    },
+    {
+      "id": "domain/cycle-fit",
+      "file": "domain/cycle-fit.js"
+    },
+    {
+      "id": "domain/cycle-input",
+      "file": "domain/cycle-input.js"
+    },
+    {
+      "id": "domain/cycle",
+      "file": "domain/cycle.js"
+    },
+    {
+      "id": "domain/cycle-sample",
+      "file": "domain/cycle-sample.js"
+    },
+    {
+      "id": "domain/cycle-chart",
+      "file": "domain/cycle-chart.js"
+    },
+    {
+      "id": "domain/cycle-views",
+      "file": "domain/cycle-views.js"
+    },
+    {
+      "id": "domain/cycles",
+      "file": "domain/cycles.js"
+    },
+    {
+      "id": "tools/cycle-check",
+      "file": "tools/cycle-check.js"
     }
   ],
   "workflows": [
@@ -347,6 +379,29 @@
         "domain/region",
         "domain/views"
       ]
+    },
+    {
+      "id": "cycle",
+      "name": "周期相位质检",
+      "entry": "浏览器工作流“周期清样”",
+      "steps": [
+        "载入递增加热起点与同格阵带时刻热像",
+        "按可变长周期折相位并求共用正余弦系数相容集",
+        "分确认、有证未确认、矛盾、不足四类清样并核算比例签核",
+        "点查轮次、失效与原片，同屏下载报告与单帧温图"
+      ],
+      "success": "甲确认、乙不足、有证与确认比例各半时测区可签；误差变体中甲有证未确认且测区不可签",
+      "failure": "无相容解报矛盾；相位/有界条件不足报不足；输入边界非法时拒绝素材",
+      "verification": "node tools/check.js cycle",
+      "module_ids": [
+        "domain/cycle-input",
+        "domain/cycle-fit",
+        "domain/cycle",
+        "domain/cycle-sample",
+        "domain/cycle-chart",
+        "domain/cycle-views",
+        "tools/cycle-check"
+      ]
     }
   ],
   "complexity": {
@@ -360,7 +415,10 @@
       "像素溯源",
       "等温边界",
       "阈值差分",
-      "温图交付"
+      "温图交付",
+      "周期起伏相容拟合",
+      "峰值相位角窗判定",
+      "清样四分类与比例签核"
     ]
   }
 }

@@ -46,6 +46,10 @@
     {
       "workflow_id": "export",
       "command": "node tools/check.js export"
+    },
+    {
+      "workflow_id": "cycle",
+      "command": "node tools/check.js cycle"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { element } from './dom.js';
-export function commands(product, state, render) {
-    const commands = (product.controls?.(state) || []).map(control => {
+export function commands(product, state, render, actions = {}) {
+    const commands = (product.controls?.(state, actions) || []).map(control => {
         const run = value => {
             try {
                 state.message = control.run(value) || '';

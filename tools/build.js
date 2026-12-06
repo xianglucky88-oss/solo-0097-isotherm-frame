@@ -5,6 +5,8 @@ const sources = (await Promise.all(['domain', 'ui', 'tools'].map(walkModules))).
 for (const path of sources)
     syntax(path);
 product.load(product.sample());
+product.load(product.cycleSample('A'));
+product.load(product.cycleSample('B'));
 await mkdir('dist', { recursive: true });
 for (const path of ['index.html', 'screen.css', 'domain', 'ui'])
     await cp(path, `dist/${path}`, { recursive: true });
