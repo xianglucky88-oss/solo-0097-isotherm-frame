@@ -1,0 +1,279 @@
+{
+  "id": "acceptance-c-two-joint-chains",
+  "title": "第0至6刻：候选域 2/3 与 4/6，选择 2、6 得 1、2、6",
+  "threshold": 100,
+  "clock": {
+    "start": 0,
+    "end": 6
+  },
+  "markers": [
+    {
+      "id": "标记1-封口x3",
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "标记2-封口x7",
+      "x": 7,
+      "y": 0
+    },
+    {
+      "id": "标记3-封口x11",
+      "x": 11,
+      "y": 0
+    }
+  ],
+  "segments": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "frames": [
+    {
+      "id": "acceptance-frame-t0",
+      "time": 0,
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invalid": [],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "id": "acceptance-frame-t1",
+      "time": 1,
+      "origin": {
+        "x": 1,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invalid": [],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "id": "acceptance-frame-t2",
+      "time": 2,
+      "origin": {
+        "x": 2,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        200,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invalid": [
+        [
+          5,
+          0
+        ]
+      ],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "id": "acceptance-frame-t3",
+      "time": 3,
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invalid": [],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "id": "acceptance-frame-t4",
+      "time": 4,
+      "origin": {
+        "x": 1,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invalid": [
+        [
+          10,
+          0
+        ]
+      ],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "id": "acceptance-frame-t5",
+      "time": 5,
+      "origin": {
+        "x": 2,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        200,
+        20,
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        4095,
+        20,
+        20
+      ],
+      "invalid": [],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "id": "acceptance-frame-t6",
+      "time": 6,
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 12,
+      "height": 1,
+      "values": [
+        20,
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        200,
+        20,
+        20,
+        20,
+        200
+      ],
+      "invalid": [],
+      "calibration": {
+        "gain": 1,
+        "bias": 0,
+        "saturation": [
+          0,
+          4095
+        ]
+      }
+    }
+  ]
+}

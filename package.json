@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "chain": "node tools/seal-chain-check.js",
+    "chain:cli": "node tools/chain-cli.js acceptance"
   },
   "engines": {
     "node": ">=20"

@@ -21,3 +21,16 @@ npm start
 - `domain/` 负责领域运算和领域结果，`ui/` 负责页面交互及展示，`tools/` 用于构建、本地静态服务和生产工作流检查。
 
 `npm run check` 使用仓库自带素材运行全部工作流。独立测试套件留待后续维护。单项检查命令和输入边界见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+
+## 封口传播链核实
+
+仓库另含封口试片连拍传播链引擎：按原片原点、标定、遮罩、量程和共同热阈判读标记冷热，枚举全链转热刻与分段延迟，处理候选刻共存、缺拍/出画/失效、补拍提示和最短连续冲突段。
+
+```sh
+npm run chain
+node tools/chain-cli.js acceptance
+npm run build && npm start
+# 打开 http://127.0.0.1:4173/chain.html
+```
+
+输入 schema、API 和三组题目验收结果见 [SEAL_CHAIN.md](SEAL_CHAIN.md)，示例 JSON 位于 `examples/`。

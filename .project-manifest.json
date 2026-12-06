@@ -79,6 +79,14 @@
       "file": "domain/sample.js"
     },
     {
+      "id": "domain/seal-acceptance",
+      "file": "domain/seal-acceptance.js"
+    },
+    {
+      "id": "domain/seal-chain",
+      "file": "domain/seal-chain.js"
+    },
+    {
       "id": "domain/svg",
       "file": "domain/svg.js"
     },
@@ -103,6 +111,14 @@
       "file": "tools/check.js"
     },
     {
+      "id": "tools/chain-cli",
+      "file": "tools/chain-cli.js"
+    },
+    {
+      "id": "tools/seal-chain-check",
+      "file": "tools/seal-chain-check.js"
+    },
+    {
       "id": "tools/modules",
       "file": "tools/modules.js"
     },
@@ -117,6 +133,10 @@
     {
       "id": "ui/app",
       "file": "ui/app.js"
+    },
+    {
+      "id": "ui/chain-workbench",
+      "file": "ui/chain-workbench.js"
     },
     {
       "id": "ui/commands",
@@ -347,6 +367,26 @@
         "domain/region",
         "domain/views"
       ]
+    },
+    {
+      "id": "seal-chain",
+      "name": "封口传播链核实",
+      "entry": "独立页面 chain.html 或 node tools/chain-cli.js",
+      "steps": [
+        "按原片原点、标定、遮罩、量程和共同热阈判读标记证据",
+        "枚举全链转热刻与分段延迟",
+        "查询两个候选刻共存并圈定最短连续冲突段"
+      ],
+      "success": "唯一链给出完整链及原拍证据；多解保留校样；无解给出最短冲突诊样",
+      "failure": "原片矛盾或整链无解时只交诊样；缺冷/热端证据提示补拍并扣合格稿",
+      "verification": "node tools/check.js seal-chain",
+      "module_ids": [
+        "domain/seal-chain",
+        "domain/seal-acceptance",
+        "tools/seal-chain-check",
+        "tools/chain-cli",
+        "ui/chain-workbench"
+      ]
     }
   ],
   "complexity": {
@@ -360,7 +400,8 @@
       "像素溯源",
       "等温边界",
       "阈值差分",
-      "温图交付"
+      "温图交付",
+      "封口传播链"
     ]
   }
 }

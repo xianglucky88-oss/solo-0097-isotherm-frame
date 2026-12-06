@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>封口传播链核实台</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121c2f;
+      --panel-2: #182640;
+      --line: #2c3d5f;
+      --text: #e8eefc;
+      --muted: #9fb0cf;
+      --cold: #4da3ff;
+      --hot: #ff6b4a;
+      --invalid: #8b93a7;
+      --out: #f5b452;
+      --missing: #b78cff;
+      --ok: #42d392;
+      --warn: #ffd166;
+      --bad: #ff5d73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #17294a, var(--bg) 42%);
+      color: var(--text);
+      font: 14px/1.55 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    header { padding: 22px 28px 10px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: var(--muted); }
+    main { padding: 12px 28px 40px; max-width: 1480px; margin: 0 auto; }
+    .bar, .panel {
+      background: rgba(18, 28, 47, .92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 11px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: #6f8fc7; background: #203457; }
+    button.primary { background: #2457d6; border-color: #3d72ff; }
+    button.primary:hover { background: #2f66ef; }
+    textarea { width: 100%; min-height: 150px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    #notice { min-height: 22px; color: var(--warn); margin: 8px 2px 0; white-space: pre-wrap; }
+    .grid { display: grid; grid-template-columns: minmax(360px, .9fr) minmax(520px, 1.35fr); gap: 16px; align-items: start; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+    h2 { font-size: 17px; margin: 0 0 12px; }
+    h3 { font-size: 14px; margin: 14px 0 8px; color: #c9d8f5; }
+    .badge { display: inline-block; border-radius: 999px; padding: 3px 11px; font-weight: 700; font-size: 13px; }
+    .badge.confirmed { background: rgba(66, 211, 146, .16); color: var(--ok); border: 1px solid rgba(66,211,146,.5); }
+    .badge.proof { background: rgba(255, 209, 102, .14); color: var(--warn); border: 1px solid rgba(255,209,102,.45); }
+    .badge.diagnostic { background: rgba(255, 93, 115, .15); color: var(--bad); border: 1px solid rgba(255,93,115,.5); }
+    .summary-line { color: var(--muted); margin: 8px 0; }
+    .chain-card { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin: 10px 0; background: #101a2e; }
+    .chain-card.primary { border-color: rgba(66,211,146,.55); box-shadow: inset 3px 0 0 var(--ok); }
+    .chain-times { font-size: 18px; font-weight: 800; letter-spacing: .5px; }
+    .chain-delays { color: var(--muted); margin-top: 3px; }
+    .evidence { margin: 8px 0 0; padding-left: 18px; color: #c8d5ef; }
+    .evidence li { margin: 3px 0; }
+    .conflict { border: 1px solid rgba(255,93,115,.55); background: rgba(255,93,115,.08); border-radius: 12px; padding: 12px; margin-top: 12px; }
+    .warning { border-left: 3px solid var(--warn); background: rgba(255,209,102,.08); padding: 8px 10px; margin: 8px 0; border-radius: 8px; }
+    .table-wrap { overflow-x: auto; }
+    table.timeline { border-collapse: separate; border-spacing: 3px; width: 100%; }
+    table.timeline th { color: var(--muted); font-weight: 600; font-size: 12px; padding: 2px; }
+    table.timeline th.marker-head { text-align: left; min-width: 190px; }
+    .cell-btn { width: 42px; height: 38px; padding: 0; border-radius: 9px; font-weight: 800; border: 1px solid transparent; }
+    .cell-btn.cold { background: rgba(77,163,255,.22); color: #b9dcff; border-color: rgba(77,163,255,.55); }
+    .cell-btn.hot { background: rgba(255,107,74,.25); color: #ffd0c4; border-color: rgba(255,107,74,.65); }
+    .cell-btn.invalid { background: rgba(139,147,167,.2); color: #d7dce8; border-color: rgba(139,147,167,.5); }
+    .cell-btn.out_of_frame { background: rgba(245,180,82,.2); color: #ffe1ad; border-color: rgba(245,180,82,.6); }
+    .cell-btn.missing { background: repeating-linear-gradient(45deg, rgba(183,140,255,.18), rgba(183,140,255,.18) 5px, rgba(183,140,255,.08) 5px, rgba(183,140,255,.08) 10px); color: #e5d4ff; border-color: rgba(183,140,255,.55); }
+    .cell-btn.selected { outline: 3px solid #ffffff; outline-offset: 1px; }
+    .marker-cell { text-align: left; vertical-align: middle; color: var(--text); }
+    .marker-cell small { display: block; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; color: var(--muted); font-size: 12px; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+    .legend .l-cold::before { background: var(--cold); } .legend .l-hot::before { background: var(--hot); }
+    .legend .l-invalid::before { background: var(--invalid); } .legend .l-out::before { background: var(--out); } .legend .l-missing::before { background: var(--missing); }
+    .point-box { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+    .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 8px 0; }
+    .kv dt { color: var(--muted); } .kv dd { margin: 0; word-break: break-all; }
+    .pair-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .pair-form label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+    .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .query-result { margin-top: 12px; border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line); background: #101a2e; white-space: pre-wrap; }
+    .query-result.yes { border-color: rgba(66,211,146,.55); }
+    .query-result.no { border-color: rgba(255,93,115,.55); }
+    details pre { max-height: 420px; overflow: auto; background: #08101f; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    footer { color: var(--muted); text-align: center; padding: 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>封口试片传播链核实台</h1>
+    <p>按原片整数格原点、标定、遮罩、量程与共同热阈判读；枚举同一标记唯一转热刻下的全链方案，圈定最短连续冲突段。　<a href="./index.html" style="color:#8fb4ff;font-weight:700;text-decoration:none">返回温纹读片台</a></p>
+  </header>
+  <main>
+    <section class="bar" aria-label="素材">
+      <button type="button" data-fixture="conflict">验收一：三格最短冲突</button>
+      <button type="button" data-fixture="unique">验收二：唯一链 1、2、5</button>
+      <button type="button" data-fixture="ambiguous" class="primary">验收三：1、2、6 与候选改选</button>
+      <button type="button" id="apply-json">应用下方 JSON</button>
+      <span style="color:var(--muted)">也可把 `examples/*.json` 粘贴到下方文本框。</span>
+    </section>
+    <section class="panel">
+      <label for="source-json" style="display:block;color:var(--muted);margin-bottom:6px">工单与原片 JSON</label>
+      <textarea id="source-json" spellcheck="false"></textarea>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section class="panel" id="summary-panel"></section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>签样 / 校样 / 诊样</h2>
+        <div id="chains"></div>
+        <div id="conflict"></div>
+        <div id="warnings"></div>
+      </section>
+
+      <section class="panel">
+        <h2>标记 × 刻 原拍证据（点格回查）</h2>
+        <div class="legend">
+          <span class="l-cold">冷</span><span class="l-hot">热（等阈算热）</span>
+          <span class="l-invalid">失效</span><span class="l-out">出画</span><span class="l-missing">缺拍</span>
+        </div>
+        <div class="table-wrap" id="timeline"></div>
+        <div class="point-box" id="point"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>可选两个标记的候选刻共存查询</h2>
+      <div class="pair-form">
+        <label>标记 A<select id="pair-marker-a"></select></label>
+        <label>A 候选刻<select id="pair-time-a"></select></label>
+        <label>标记 B<select id="pair-marker-b"></select></label>
+        <label>B 候选刻<select id="pair-time-b"></select></label>
+        <button type="button" id="pair-run" class="primary">查能否同链</button>
+      </div>
+      <div class="quick">
+        <button type="button" data-pair="1:2,2:6">脚本：M2=2、M3=6</button>
+        <button type="button" data-pair="1:2,2:4">改选 M3=4，M2 仍为 2</button>
+        <button type="button" data-pair="1:3,2:4">备选：M2=3、M3=4</button>
+      </div>
+      <div id="pair-result" class="query-result">选择两个标记的候选刻后查询。</div>
+    </section>
+
+    <details class="panel">
+      <summary>完整领域报告 JSON</summary>
+      <pre id="report-json"></pre>
+    </details>
+  </main>
+  <footer>领域引擎：`domain/seal-chain.js`；验收断言：`node tools/seal-chain-check.js`。</footer>
+</body>
+<script type="module" src="./ui/chain-workbench.js"></script>
+</html>
