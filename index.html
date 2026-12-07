@@ -1,8 +1,106 @@
 <!doctype html>
- <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>温纹读片台</title><link rel="stylesheet" href="./screen.css"></head>
- <body><header><h1>温纹读片台</h1><p>把标定后的温度、无效像素和连通热域叠回原始热像。</p></header><main>
- <section id="controls" aria-label="操作"><div id="work-actions"></div><label>打开素材 <input id="source-file" type="file" accept=".json,application/json"></label><button id="reset" type="button">载入示例</button></section>
- <nav id="workflows" aria-label="工作流"></nav>
- <p id="notice" role="status"></p><section id="workspace"><div id="proof"></div><aside><h2 id="view-title"></h2><div id="metrics"></div><p id="description"></p><section id="exports" aria-label="下载"></section></aside></section><div id="records"></div>
- <details><summary>素材 JSON</summary><label for="source-text">编辑素材后应用，同一份素材可切换不同工作流审阅。</label><textarea id="source-text" rows="9" spellcheck="false"></textarea><button id="apply" type="button">应用素材</button></details>
- </main><script type="module" src="./ui/app.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>深槽反光温场判读台</title>
+  <link rel="stylesheet" href="./ui/deep-groove.css">
+</head>
+<body>
+<header class="app-header">
+  <div>
+    <h1>深槽内壁反光 · 温场与挡片量程判读</h1>
+    <p>最多 64 格热像：联合壁温范围、线性发光、多程反射、饱和/缺测/遮罩观测，求全片相容温场、测区均温、装挡片后亮度与变化区间，以及原相机档重拍状态。</p>
+  </div>
+  <div class="header-meta">
+    <strong>全片相容才出区间</strong>
+    <span>反射可多程传递 · 缺测/遮罩仍参与反射</span><br>
+    <a href="./thermal-reader.html">旧版温纹读片台</a>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-label="工单与视图控制">
+    <div class="control-row">
+      <button id="load-ok" class="primary" type="button">载入验收样例：甲实测 8</button>
+      <button id="load-bad" type="button">载入无解样例：甲实测 14</button>
+      <label class="file-label">导入工单 JSON
+        <input id="source-file" type="file" accept=".json,application/json">
+      </label>
+      <button id="apply" type="button">应用 JSON</button>
+      <button id="format-json" class="ghost" type="button">格式化编辑框</button>
+      <div class="view-switch" role="tablist" aria-label="清样视图">
+        <button type="button" data-view="wall" aria-pressed="true">壁温区间</button>
+        <button type="button" data-view="after" aria-pressed="false">装后亮度</button>
+        <button type="button" data-view="change" aria-pressed="false">逐格变化</button>
+      </div>
+    </div>
+
+    <div class="path-panel">
+      <div class="path-head">
+        <h2>挡片模拟：关闭工单登记的反射通路</h2>
+        <span class="hint">勾选表示装挡片后关闭该通路；壁温反演始终使用装前全通路与同一相容温场。</span>
+        <span class="spacer"></span>
+        <button id="close-all" type="button">全部关闭</button>
+        <button id="open-all" type="button">全部开通</button>
+      </div>
+      <div id="path-toggles" class="path-toggles"></div>
+    </div>
+
+    <div class="download-row">
+      <button id="download-json" class="primary" type="button">下载报告 JSON</button>
+      <button id="download-csv" type="button">下载清样 CSV</button>
+      <span class="hint" style="align-self:center;color:var(--muted)">下载内容保留各区间、重拍量程状态和测区结论。</span>
+    </div>
+  </section>
+
+  <p id="notice" role="status" aria-live="polite"></p>
+  <div id="banner"></div>
+  <div id="summary" class="summary-grid"></div>
+
+  <section class="workspace">
+    <section class="panel grid-panel" aria-label="像素清样图">
+      <h2 id="grid-title">全片壁温相容区间</h2>
+      <p id="grid-description" class="panel-description"></p>
+      <div class="grid-scroll">
+        <div id="cell-grid" class="cell-grid"></div>
+      </div>
+      <div id="grid-legend" class="legend"></div>
+    </section>
+
+    <aside class="panel side" aria-label="测区结论与验收">
+      <h2>测区结论</h2>
+      <div id="regions"></div>
+      <section class="acceptance">
+        <h2>内置验收自检</h2>
+        <div id="acceptance"></div>
+      </section>
+    </aside>
+  </section>
+
+  <section class="panel table-panel" aria-label="逐格明细表">
+    <h2 id="table-title">逐格清样</h2>
+    <p id="table-description" class="panel-description"></p>
+    <div class="table-wrap">
+      <table id="detail-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="panel editor">
+    <summary>工单 JSON 编辑器（可直接修改后应用）</summary>
+    <label for="source-text" class="panel-description">字段：cells[].temperatureRange / calibration / observation；reflections[] 使用 from、to、ratio；camera 为原相机可量量程；threshold 为判热阈。</label>
+    <textarea id="source-text" spellcheck="false" aria-label="工单 JSON"></textarea>
+  </details>
+</main>
+
+<footer>
+  求解模型：相机亮度 y = e + R y，多程反射由 (I−R)⁻¹ 展开；所有区间均为满足全部观测、饱和界、缺测/遮罩参与反射和壁温范围的同一相容温场集合上的线性极值。
+</footer>
+
+<script type="module" src="./ui/deep-groove-app.js"></script>
+</body>
+</html>

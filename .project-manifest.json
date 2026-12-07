@@ -67,6 +67,10 @@
       "file": "domain/product.js"
     },
     {
+      "id": "domain/reflection",
+      "file": "domain/reflection.js"
+    },
+    {
       "id": "domain/raster",
       "file": "domain/raster.js"
     },
@@ -103,6 +107,14 @@
       "file": "tools/check.js"
     },
     {
+      "id": "tools/reflection-check",
+      "file": "tools/reflection-check.js"
+    },
+    {
+      "id": "tools/reflection-cli",
+      "file": "tools/reflection-cli.js"
+    },
+    {
       "id": "tools/modules",
       "file": "tools/modules.js"
     },
@@ -121,6 +133,10 @@
     {
       "id": "ui/commands",
       "file": "ui/commands.js"
+    },
+    {
+      "id": "ui/deep-groove-app",
+      "file": "ui/deep-groove-app.js"
     },
     {
       "id": "ui/dom",
@@ -346,6 +362,25 @@
         "domain/png",
         "domain/region",
         "domain/views"
+      ]
+    },
+    {
+      "id": "reflection",
+      "name": "深槽反光温场反演",
+      "entry": "浏览器首页“深槽反光温场判读台”",
+      "steps": [
+        "载入双格验收工单或导入 JSON",
+        "求全片相容壁温与测区均温区间",
+        "切换壁温、装后亮度和变化清样",
+        "关闭反射通路模拟挡片并判重拍量程状态",
+        "下载 JSON/CSV 报告"
+      ],
+      "success": "双格样例得到甲 [5,7]、测区 [4.5,5.5]、甲变化 [-3,-1]，甲=14 时扣签",
+      "failure": "观测与壁温/反射约束不相容时全片无解并扣签",
+      "verification": "node tools/reflection-check.js",
+      "module_ids": [
+        "domain/reflection",
+        "ui/deep-groove-app"
       ]
     }
   ],

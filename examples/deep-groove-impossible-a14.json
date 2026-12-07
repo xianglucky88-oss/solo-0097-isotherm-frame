@@ -1,0 +1,31 @@
+{
+  "schema": "deep-groove-reflection/v1",
+  "version": 1,
+  "id": "acceptance-impossible-a14",
+  "title": "无解验收工单：甲实测亮度提高到 14",
+  "threshold": 5,
+  "camera": [4, 14],
+  "grid": { "rows": 1, "cols": 2 },
+  "calibration": { "slope": 1, "intercept": 0 },
+  "cells": [
+    {
+      "id": "甲",
+      "row": 0,
+      "col": 0,
+      "temperatureRange": [0, 10],
+      "observation": { "kind": "exact", "value": 14 }
+    },
+    {
+      "id": "乙",
+      "row": 0,
+      "col": 1,
+      "temperatureRange": [2, 6],
+      "observation": { "kind": "missing" }
+    }
+  ],
+  "reflections": [
+    { "id": "B-to-A", "from": "乙", "to": "甲", "ratio": 0.5 }
+  ],
+  "region": { "id": "zone-AB", "name": "甲乙合一测区", "cells": ["甲", "乙"] },
+  "shutter": { "closedPaths": ["B-to-A"] }
+}

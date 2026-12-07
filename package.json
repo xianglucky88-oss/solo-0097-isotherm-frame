@@ -6,7 +6,11 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "test": "npm run check",
+    "check": "node tools/check.js && node tools/reflection-check.js",
+    "check:legacy": "node tools/check.js",
+    "check:reflection": "node tools/reflection-check.js",
+    "reflection:cli": "node tools/reflection-cli.js"
   },
   "engines": {
     "node": ">=20"
