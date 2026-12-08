@@ -47,6 +47,14 @@
       "file": "domain/input.js"
     },
     {
+      "id": "domain/line-sample",
+      "file": "domain/line-sample.js"
+    },
+    {
+      "id": "domain/line-signoff",
+      "file": "domain/line-signoff.js"
+    },
+    {
       "id": "domain/overlay",
       "file": "domain/overlay.js"
     },
@@ -103,6 +111,14 @@
       "file": "tools/check.js"
     },
     {
+      "id": "tools/line-check",
+      "file": "tools/line-check.js"
+    },
+    {
+      "id": "tools/line-signoff",
+      "file": "tools/line-signoff.js"
+    },
+    {
       "id": "tools/modules",
       "file": "tools/modules.js"
     },
@@ -137,6 +153,10 @@
     {
       "id": "ui/inputs",
       "file": "ui/inputs.js"
+    },
+    {
+      "id": "ui/line-screen",
+      "file": "ui/line-screen.js"
     },
     {
       "id": "ui/metrics",
@@ -346,6 +366,26 @@
         "domain/png",
         "domain/region",
         "domain/views"
+      ]
+    },
+    {
+      "id": "line-signoff",
+      "name": "往返线扫签样",
+      "entry": "浏览器“载入往返线扫样例”或导入 line-scan-signoff JSON；CLI tools/line-signoff.js",
+      "steps": [
+        "登记往返趟次、时序、匀速编码器起止和横向材料列样本",
+        "校验单行半开区间、单趟单行曝光、参考与相容温标",
+        "在矩形测区按材料四邻连通热片并按签样平手规则选择"
+      ],
+      "success": "下载所选曝光、相容温标、热片清单及材料格 SVG/JSON/CSV",
+      "failure": "无合格热片、缺少有效参考或温标不一致时给出 no-signoff 与排除原因",
+      "verification": "node tools/line-check.js",
+      "module_ids": [
+        "domain/line-sample",
+        "domain/line-signoff",
+        "ui/line-screen",
+        "tools/line-check",
+        "tools/line-signoff"
       ]
     }
   ],

@@ -1,9 +1,14 @@
+import { drawLineSignoff } from './line-screen.js';
 import { navigation } from './navigation.js';
 import { metrics } from './metrics.js';
 import { records } from './records.js';
 import { proof } from './proof.js';
 import { exportsPanel } from './exports.js';
 export function draw(product, state, select) {
+    if (state.result?.kind === 'round-trip-line-scan-signoff') {
+        drawLineSignoff(state);
+        return;
+    }
     const view = product.views.find(item => item.id === state.view);
     const result = view.read(state.result, state.options);
     navigation(product.views, view.id, select);

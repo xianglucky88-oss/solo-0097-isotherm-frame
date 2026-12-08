@@ -12,7 +12,7 @@ bind(source => {
     replaceSource(product, state, source);
     document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
     render();
-}, () => product.sample(), message => { document.querySelector('#notice').textContent = message; });
+}, () => product.sample(), message => { document.querySelector('#notice').textContent = message; }, () => product.lineSample());
 replaceSource(product, state, product.sample());
 document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
 render();

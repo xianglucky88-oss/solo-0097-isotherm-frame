@@ -1,0 +1,359 @@
+{
+  "kind": "round-trip-line-scan-signoff",
+  "version": 1,
+  "workOrder": {
+    "id": "WO-LINE-20261208-097",
+    "minHotCells": 5,
+    "threshold": 30,
+    "gainRange": [
+      0.04,
+      0.06
+    ],
+    "biasRange": [
+      -10,
+      0
+    ],
+    "saturation": [
+      0,
+      4095
+    ]
+  },
+  "material": {
+    "columns": 10,
+    "rows": 6,
+    "rowBounds": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "region": {
+    "id": "材料矩形测区",
+    "x": 2,
+    "y": 1,
+    "width": 6,
+    "height": 4
+  },
+  "scales": [
+    {
+      "id": "SCALE-A",
+      "name": "摄氏标定 A",
+      "gain": 0.05,
+      "bias": -7,
+      "threshold": 30,
+      "temperatureRange": [
+        -50,
+        200
+      ]
+    },
+    {
+      "id": "SCALE-B",
+      "name": "宽温标定 B",
+      "gain": 0.045,
+      "bias": -5,
+      "threshold": 30,
+      "temperatureRange": [
+        -50,
+        200
+      ]
+    }
+  ],
+  "referenceRows": [
+    {
+      "row": 1,
+      "temperatureRange": [
+        24,
+        27
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "REF-P1-Y2",
+      "exposureId": "E-P1-Y2",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "REF-P1-Y3",
+      "exposureId": "E-P1-Y3",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "REF-P1-Y4",
+      "exposureId": "E-P1-Y4",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "REF-P1-Y2-DUP",
+      "exposureId": "E-P1-Y2-DUP",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "REF-P2-Y4",
+      "exposureId": "E-P2-Y4",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "REF-P2-Y3",
+      "exposureId": "E-P2-Y3",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "REF-P2-Y2",
+      "exposureId": "E-P2-Y2",
+      "raw": 720,
+      "temperatureRange": [
+        27,
+        30
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "id": "P1",
+      "order": 1,
+      "index": 1,
+      "direction": 1,
+      "gain": 0.05,
+      "bias": -7
+    },
+    {
+      "id": "P2",
+      "order": 2,
+      "index": 2,
+      "direction": -1,
+      "gain": 0.05,
+      "bias": -7
+    }
+  ],
+  "exposures": [
+    {
+      "id": "E-P1-Y1",
+      "order": 10,
+      "passId": "P1",
+      "sequence": 1,
+      "encoderStart": 110,
+      "encoderEnd": 190,
+      "samples": [
+        600,
+        603,
+        602,
+        598,
+        597,
+        601,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P1-Y2",
+      "order": 11,
+      "passId": "P1",
+      "sequence": 2,
+      "encoderStart": 210,
+      "encoderEnd": 290,
+      "samples": [
+        600,
+        603,
+        602,
+        900,
+        900,
+        601,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P1-Y3",
+      "order": 12,
+      "passId": "P1",
+      "sequence": 3,
+      "encoderStart": 310,
+      "encoderEnd": 390,
+      "samples": [
+        600,
+        603,
+        602,
+        900,
+        920,
+        900,
+        603,
+        4095,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P1-Y4",
+      "order": 13,
+      "passId": "P1",
+      "sequence": 4,
+      "encoderStart": 410,
+      "encoderEnd": 490,
+      "samples": [
+        600,
+        603,
+        null,
+        598,
+        900,
+        900,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P1-CROSS",
+      "order": 14,
+      "passId": "P1",
+      "sequence": 5,
+      "encoderStart": 190,
+      "encoderEnd": 310,
+      "samples": [
+        600,
+        603,
+        602,
+        900,
+        900,
+        601,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P1-Y2-DUP",
+      "order": 15,
+      "passId": "P1",
+      "sequence": 6,
+      "encoderStart": 205,
+      "encoderEnd": 295,
+      "samples": [
+        600,
+        603,
+        602,
+        900,
+        900,
+        601,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P2-Y4",
+      "order": 20,
+      "passId": "P2",
+      "sequence": 1,
+      "encoderStart": 410,
+      "encoderEnd": 490,
+      "samples": [
+        600,
+        603,
+        602,
+        598,
+        900,
+        900,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P2-Y3",
+      "order": 21,
+      "passId": "P2",
+      "sequence": 2,
+      "encoderStart": 310,
+      "encoderEnd": 390,
+      "samples": [
+        600,
+        603,
+        602,
+        900,
+        920,
+        900,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P2-Y2",
+      "order": 22,
+      "passId": "P2",
+      "sequence": 3,
+      "encoderStart": 210,
+      "encoderEnd": 290,
+      "samples": [
+        600,
+        603,
+        602,
+        900,
+        900,
+        601,
+        603,
+        601,
+        598,
+        598
+      ]
+    },
+    {
+      "id": "E-P2-Y1",
+      "order": 23,
+      "passId": "P2",
+      "sequence": 4,
+      "encoderStart": 110,
+      "encoderEnd": 190,
+      "samples": [
+        600,
+        603,
+        602,
+        598,
+        597,
+        601,
+        603,
+        601,
+        598,
+        598
+      ]
+    }
+  ]
+}

@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "line": "node tools/line-signoff.js --sample",
+    "line:check": "node tools/line-check.js"
   },
   "engines": {
     "node": ">=20"
