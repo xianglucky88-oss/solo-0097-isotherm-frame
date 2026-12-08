@@ -1,9 +1,11 @@
 import { color, invalidColors } from './palette.js';
 import { contrast } from './hot-mask.js';
+// 位图仍以格点（像素中心）为单位渲染；连续场的等阈轮廓由 SVG 叠加层描绘。
 export function bitmap(r, mode = 'temperature') {
     const { width, height, palette, threshold, comparison } = r.spec;
     const compare = mode === 'compare' ? contrast(r.pixels, threshold, comparison) : null;
-    const rgba = new Uint8Array(width * height * 4), shades = [[26, 46, 60], [224, 135, 80], [105, 147, 234], [245, 207, 126]];
+    const rgba = new Uint8Array(width * height * 4);
+    const shades = [[26, 46, 60], [224, 135, 80], [105, 147, 234], [245, 207, 126]];
     for (const pixel of r.pixels) {
         let rgb;
         if (pixel.status !== 'valid')

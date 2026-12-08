@@ -12,3 +12,6 @@ export function text(x, y, value, color = 'currentColor') { return `<text x="${x
 export function polyline(points, color, width = 1) {
     return `<polyline points="${points.map(point => point.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
 }
+export function polygon(points, color, width = 1) {
+    return `<polygon points="${points.map(point => point.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round"/>`;
+}

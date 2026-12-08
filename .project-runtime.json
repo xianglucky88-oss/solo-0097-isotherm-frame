@@ -5,7 +5,7 @@
     ".js"
   ],
   "build_command": "npm run build",
-  "testing": "deferred",
+  "testing": "node:test",
   "workflow_checks": [
     {
       "workflow_id": "frame",
